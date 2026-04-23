@@ -3457,8 +3457,8 @@ def replace(iterable, pred, substitutes, count=None, window_size=1, key=None):
         if pred(*pred_args) and ((count is None) or (n < count)):
             n += 1
             yield from substitutes
-            # Skip past the windows that overlap with the matched sequence
-            consume(windows, window_size)
+            # Skip the remaining overlapping windows for this matched sequence.
+            consume(windows, window_size - 1)
             continue
 
         # If there was no match (or we've reached the replacement limit),
